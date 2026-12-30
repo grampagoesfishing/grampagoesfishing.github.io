@@ -6,7 +6,8 @@
 const here='fi',other='../'
 const keep=l=>{document.cookie=`lang=${l}; path=/; max-age=31536000; samesite=lax${location.protocol==='https:'?'; secure':''}`}
 const turn=()=>location.replace(other+location.hash)
-const open=()=>{const kept=document.cookie.match(/(?:^|; )lang=(en|fi)(?:;|$)/)?.[1]
+const open=()=>{const asked=new URLSearchParams(location.search).get('lang')
+ const kept=/^(en|fi)$/.test(asked)?asked:document.cookie.match(/(?:^|; )lang=(en|fi)(?:;|$)/)?.[1]
  if(kept)keep(kept)
  if((kept||(here==='en'&&navigator.cookieEnabled&&/^fi\b/i.test(navigator.language)?'fi':here))!==here)turn()}
 open();addEventListener('pageshow',e=>{if(e.persisted)open()})

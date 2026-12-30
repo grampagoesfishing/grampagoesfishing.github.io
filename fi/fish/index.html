@@ -8,7 +8,8 @@
 const here='fi',other='../../fish/'
 const keep=l=>{document.cookie=`lang=${l}; path=/; max-age=31536000; samesite=lax${location.protocol==='https:'?'; secure':''}`}
 const turn=()=>location.replace(other+location.hash)
-const open=()=>{const kept=document.cookie.match(/(?:^|; )lang=(en|fi)(?:;|$)/)?.[1]
+const open=()=>{const asked=new URLSearchParams(location.search).get('lang')
+ const kept=/^(en|fi)$/.test(asked)?asked:document.cookie.match(/(?:^|; )lang=(en|fi)(?:;|$)/)?.[1]
  if(kept)keep(kept)
  if((kept||(here==='en'&&navigator.cookieEnabled&&/^fi\b/i.test(navigator.language)?'fi':here))!==here)turn()}
 open();addEventListener('pageshow',e=>{if(e.persisted)open()})
@@ -178,7 +179,7 @@ function page(f){
 }
 function route(){
  const h=location.hash.slice(1),f=h.startsWith('legend-')?G.fish.find(x=>x.legend&&'legend-'+slug(home(x))===h):byId[h.replaceAll('-','_')]
- if(f){water=home(f);find.value='';page(f);scrollTo(0,0)}else index()
+ if(f){water=home(f);find.value='';page(f);scrollTo(0,0)}else{const w=h.replaceAll('-','_');if(W[w]){water=w;find.value=''}index()}
 }
 find.oninput=()=>{if(location.hash.length>1&&location.hash!=='#top'){history.replaceState(null,'','#top')}index()}
 fetch('guide.json').then(r=>r.json()).then(g=>{G=g;for(const f of g.fish)byId[f.id]=f;for(const w of g.waters)W[w.id]=w;addEventListener('hashchange',route);route()})

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<title>Vaarin kalaopas</title>
+<meta name="description" content="Kaikki Vaari kalassa -pelin kalat: missä ne elävät, milloin ne syövät ja mikä niille kelpaa. Vastaukset pysyvät piilossa, kunnes napautat.">
+<link rel="icon" href="../../icon.png">
+<link rel="canonical" href="https://grampagoesfishing.github.io/fi/fish/"><link rel="alternate" hreflang="en" href="https://grampagoesfishing.github.io/fish/"><link rel="alternate" hreflang="fi" href="https://grampagoesfishing.github.io/fi/fish/"><link rel="alternate" hreflang="x-default" href="https://grampagoesfishing.github.io/fish/">
+<script>{
+const here='fi',other='../../fish/'
+const keep=l=>{document.cookie=`lang=${l}; path=/; max-age=31536000; samesite=lax${location.protocol==='https:'?'; secure':''}`}
+const turn=()=>location.replace(other+location.hash)
+const open=()=>{const kept=document.cookie.match(/(?:^|; )lang=(en|fi)(?:;|$)/)?.[1]
+ if(kept)keep(kept)
+ if((kept||(here==='en'&&navigator.cookieEnabled&&/^fi\b/i.test(navigator.language)?'fi':here))!==here)turn()}
+open();addEventListener('pageshow',e=>{if(e.persisted)open()})
+addEventListener('click',e=>{const pick=e.target.closest('a[data-lang]');if(!pick)return
+ keep(pick.dataset.lang);if(e.ctrlKey||e.metaKey||e.shiftKey)return
+ e.preventDefault();if(pick.dataset.lang!==here)turn()})
+}</script>
+<meta name="claude:search" content="Vaari kalassa -pelin kalaopas. Valitse kalapaikka tai etsi kalaa, katso sen kuva ja liikkumisajat, ja napauta esiin, missä se elää, mikä syötti sille kelpaa ja milloin se syö parhaiten. Legendaariset kalat pysyvät piilossa, kunnes ne avaa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Averia;src:url(../../fish/AveriaSerifLibre-Regular.ttf);font-display:swap}
+@font-face{font-family:Averia;font-weight:700;src:url(../../fish/AveriaSerifLibre-Bold.ttf);font-display:swap}
+@font-face{font-family:Caveat;src:url(../../fish/Caveat.ttf);font-weight:400 700;font-display:swap}
+:root{--paper:#fdf1d8;--card:#fffaec;--tan:#eadbb9;--ink:#38223f;--soft:#6d5668;--red:#a8382b;--sea:#1f4056;--foam:#dce9e4}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--sea)}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:17px/1.5 Averia,Georgia,serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1}
+img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+.in{width:min(1180px,100% - max(10vw,36px));margin:auto}
+header{position:relative;background:#f2b9a0;height:clamp(250px,40vh,430px)}header:before{content:"";position:absolute;inset:0;max-width:1820px;margin:auto;background:url(../../fish/hero.webp) 50% 62%/cover}header .in{position:relative}
+@media(min-width:1821px){header{background:linear-gradient(#f7c7ad 0%,#facbab 10%,#fccca7 20%,#fdd0a7 30%,#fbd1a8 40%,#fad3aa 50%,#fecf9c 60%,#bebdb3 70%,#899383 80%,#74827c 90%,#4d6166 100%)}header:before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 90%,transparent)}}
+header .in{padding-top:clamp(20px,4vh,44px)}
+header a{text-decoration:none;font-size:18px}
+h1{font-size:clamp(36px,6vw,56px)}
+.bar{background:var(--sea);color:#fff;padding-block:14px}
+.bar .in{display:flex;gap:12px}.home{flex:none;display:flex;align-items:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}.home:hover{background:var(--ink)}
+.pick{flex:none;display:flex;gap:2px;padding:4px;border-radius:26px;background:#0b1c2c}
+.pick a{display:flex;align-items:center;min-height:42px;padding:0 16px;border-radius:21px;color:#fff1d6;font-size:17px;font-weight:700;text-decoration:none}
+.pick a:hover{background:#ffffff26}.pick a[aria-current]{background:#fff1d6;color:#38223f}.pick b{display:none}
+@media(max-width:560px){.pick a{padding:0 13px;font-size:16px}.pick b{display:inline}.pick span{display:none}}
+.pick{order:1}@media(max-width:620px){.bar .in{flex-wrap:wrap;justify-content:space-between}.bar .pick{order:0}.bar input{flex:1 0 100%}}
+@media(max-width:560px){.home{padding:0 16px;font-size:16px}input{padding:0 16px!important;font-size:16px!important}}
+input{flex:1;height:50px;font-size:18px;border:0;border-radius:25px;padding:0 22px;background:var(--card);color:var(--ink)}
+input::placeholder{color:var(--soft);opacity:1}
+nav{display:flex;gap:8px;overflow-x:auto;padding:18px max(5vw,18px,(100vw - 1180px)/2) 6px;scrollbar-width:thin}
+nav button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;border:2px solid var(--tan);border-radius:26px;background:var(--card);padding:4px 16px 4px 6px}
+nav img{width:36px;height:36px;object-fit:contain}
+nav button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding-block:22px 16px}
+.head h2{font-size:32px}.head p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;padding-bottom:56px}
+.tile{display:grid;grid-template-rows:120px auto auto;text-align:center;text-decoration:none;background:var(--card);border:2px solid var(--tan);border-radius:14px;padding:14px 12px}
+.tile:hover{border-color:var(--red)}
+.tile img{width:100%;height:108px;object-fit:contain}
+.tile b{font-size:18px;line-height:1.2}.tile span{color:var(--soft);font-size:15px}
+.shade{filter:brightness(0) opacity(.72)}
+.legend{background:var(--sea);border-color:var(--sea);color:#fff}.legend span{color:#c9dbe0}
+.legend .shade{filter:brightness(0) invert(1) opacity(.22)}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}.tile{grid-template-rows:88px auto auto;padding:10px 8px}.tile img{height:78px}.tile b{font-size:16px}.tile span{font-size:14px}}
+.back{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;font-size:17px}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,64px);padding-block:8px 48px;align-items:start}
+@media(max-width:760px){.page{grid-template-columns:minmax(0,1fr)}}
+.art{background:var(--foam);border-radius:18px;padding:26px;display:grid;place-items:center;min-height:clamp(190px,28vw,310px)}
+.art img{max-height:270px;width:100%;object-fit:contain}
+.page h2{font-size:clamp(32px,5vw,44px);margin-top:18px}
+.kind{color:var(--soft);margin-top:4px}
+.note{font:27px/1.15 Caveat,cursive;color:#2f3f78;margin-top:14px}
+.facts h3,.tips>h3{font-size:23px;margin-bottom:8px}
+.facts{margin-top:24px}.facts p+p{margin-top:4px}
+.day{position:relative;margin:14px 0 6px}
+.day div{display:flex;height:34px;border-radius:9px;overflow:hidden}
+.day i{display:block}.day i.off{background:#ece2ca!important}
+.day ul{display:flex;list-style:none;margin:4px 0 0;padding:0;font-size:14px;color:var(--soft);justify-content:space-between}
+details{background:var(--card);border:2px solid var(--tan);border-radius:14px;margin-top:12px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 18px;font-size:20px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"Näytä";font-size:15px;font-weight:400;color:#fff;background:var(--red);border-radius:16px;padding:4px 13px;white-space:nowrap}
+details[open] summary:after{content:"Piilota";background:var(--tan);color:var(--ink)}
+.ans{padding:0 18px 18px}.ans p+p{margin-top:8px}
+.ans ul{margin:0;padding:0;list-style:none}.ans li{padding:9px 0;border-top:1px solid var(--tan)}.ans li:first-child{border:0;padding-top:0}
+.ans small{display:block;font-size:15px;color:var(--soft)}
+.bait{display:flex;gap:14px;align-items:center}
+.bait img{flex:none;width:52px;height:48px;object-fit:contain}.bait em{font-style:normal;color:var(--red);font-weight:700}
+.deep{margin:14px 0;border-radius:10px;overflow:hidden;font-size:15px}
+.deep div{padding:4px 14px;color:#fff;display:flex;justify-content:space-between}
+.deep div:not(.on){background:#ece2ca!important;color:var(--soft)}
+@media(min-width:1000px){header{text-align:center}nav{flex-wrap:wrap;justify-content:center;gap:10px}}
+@media(max-width:760px){header:before{background-position:14% 62%}}
+.all{width:100%;min-height:52px;margin-top:14px;border:2px solid var(--ink);background:none;border-radius:26px;font-size:18px}
+.all:hover{background:var(--ink);color:#fff}
+.secret{background:var(--sea);color:#fff;border-radius:18px;text-align:center;padding:clamp(28px,6vw,64px) 22px;margin:8px 0 56px}
+.secret img{margin:0 auto 26px;width:min(100%,520px);max-height:230px;object-fit:contain;filter:brightness(0) invert(1) opacity(.2)}
+.secret h2{font-size:clamp(30px,5vw,42px)}.secret p{max-width:34em;margin:12px auto 22px}
+.secret button{min-height:54px;border:0;border-radius:27px;padding:0 30px;background:var(--paper);color:var(--ink);font-size:19px;font-weight:700}
+.next{display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--tan);padding-block:16px 44px}
+.next a{min-height:44px;display:flex;align-items:center}
+footer{background:var(--sea);color:#dfeaec;padding-block:30px;font-size:15px}
+</style></head><body>
+<header id="hero"><div class="in"><a href="../">Vaari kalassa</a><h1>Kalaopas</h1></div></header>
+<div class="bar"><div class="in"><a class="home" href="../">← Etusivu</a><div class="pick" role="group" aria-label="Language, kieli"><a href="../../fish/" data-lang="en" lang="en" hreflang="en" aria-label="English"><span>English</span><b>EN</b></a><a href="../../fi/fish/" data-lang="fi" lang="fi" hreflang="fi" aria-label="Suomi" aria-current="true"><span>Suomi</span><b>FI</b></a></div><input id="find" type="search" autocomplete="off" aria-label="Etsi kalaa" placeholder="Etsi kalaa"></div></div>
+<main id="main"><p class="in" style="padding-block:40px">Avataan päiväkirjaa…</p></main>
+<footer><div class="in">Legendaariset kalat pysyvät täällä piilossa, kunnes avaat ne. Pelistä voi nauttia ilman tämän sivun apuakin.</div></footer>
+<script>{
+const $=id=>document.getElementById(id),main=$('main'),find=$('find')
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`)
+const slug=id=>id.replaceAll('_','-'),cap=s=>s[0].toUpperCase()+s.slice(1)
+const RANK=['common','uncommon','rare','epic','legendary'],NAMES=['tavallinen','epätavallinen','harvinainen','eeppinen','legendaarinen'],rank=f=>NAMES[RANK.indexOf(f.rarity)]
+const SEASONS=['keväällä','kesällä','syksyllä','talvella'],PARTS=['aamulla','päivällä','illalla','yöllä']
+const HUES=['#eda88f','#f3d577','#c67a6b','#3d4d78'],SEA=['#6fa9ae','#4b8a96','#34697c','#254f66','#173a50']
+const VISITORS='Vieraat'
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ja '+a.at(-1)
+let G,byId={},W={},water='cottage_pond',opened=new Set()
+const home=f=>f.visitor?'visitors':f.waters[0]
+const roster=w=>G.fish.filter(f=>home(f)===w).sort((a,b)=>RANK.indexOf(a.rarity)-RANK.indexOf(b.rarity)||a.name.localeCompare(b.name,'fi'))
+const hidden=f=>f.legend&&!opened.has(f.id)
+const pic=(f,c='',alt='')=>`<img src="../../fish/fish/${f.id}.webp" class="${c}" alt="${esc(alt)}" loading="lazy">`
+const tile=f=>hidden(f)?`<a class="tile legend" href="#${'legend-'+slug(home(f))}">${pic(f,'shade')}<b>Legenda</b><span>Napauta ja katso</span></a>`
+ :`<a class="tile" href="#${slug(f.id)}">${pic(f)}<b>${esc(f.name)}</b><span>${cap(rank(f))}</span></a>`
+
+function waterNote(w){
+ if(w==='visitors')return 'Ne ovat kiertolaisia: viikko yhdessä paikassa, sitten seuraavaan.'
+ if(w==='old_mill_pond')return `Avoinna vain tapahtumien aikaan, kalastajatasolta ${W[w].level} alkaen`
+ return W[w].level>1?`Aukeaa kalastajatasolla ${W[w].level}`:'Täältä kaikki alkaa'
+}
+function index(){
+ const q=find.value.trim().toLowerCase(),tabs=[...G.waters,{id:'visitors',name:VISITORS}]
+ const got=q?G.fish.filter(f=>hidden(f)?NAMES[4].startsWith(q)&&q.length>2:f.name.toLowerCase().includes(q)||rank(f)===q):roster(water)
+ $('hero').hidden=false
+ const left=main.querySelector('nav')?.scrollLeft||0
+ main.innerHTML=`<nav aria-label="Kalapaikat">${tabs.map(w=>`<button data-w="${w.id}" aria-pressed="${!q&&w.id===water}">${w.id==='visitors'?'<span style="width:4px"></span>':`<img src="../../fish/water/${w.id}.webp" alt="">`}${esc(w.name)}</button>`).join('')}</nav>
+ <div class="in"><div class="head"><h2>${q?`Löytyi ${got.length}`:esc(water==='visitors'?VISITORS:W[water].name)}</h2><p>${q?(got.length?'Kaikista kalapaikoista':'Kokeile nimen osaa, vaikkapa hauki tai taimen.'):waterNote(water)}</p></div><div class="grid">${got.map(tile).join('')}</div></div>`
+ main.querySelector('nav').scrollLeft=left
+ for(const b of main.querySelectorAll('nav button'))b.onclick=()=>{water=b.dataset.w;find.value='';index()}
+}
+function day(f){
+ const [a,b,c,d]=G.hours,seg=[[a,3],[b-a,0],[c-b,1],[d-c,2],[1440-d,3]]
+ return `<div class="day" role="img" aria-label="Liikkeellä ${list(f.times.map(t=>PARTS[t]))}"><div>${seg.map(([m,t])=>`<i class="${f.times.includes(t)?'':'off'}" style="width:${m/14.4}%;background:${HUES[t]}"></i>`).join('')}</div><ul aria-hidden="true"><li>0:00<li>6:00<li>12:00<li>18:00<li>24:00</ul></div>`
+}
+function where(f){
+ const lines=f.waters.map(w=>{
+  const pts=W[w].points.filter(p=>!f.points.length||f.points.includes(p))
+  return (f.waters.length>1?`<p><b>${esc(W[w].name)}</b></p>`:'')+`<ul>${pts.map(p=>{const at=G.points[p];return `<li><b>${esc(at.name)}</b><small>${esc(cap(at.where))}.${at.needs?` Aukeaa, kun olet saanut täältä ${at.needs} lajia.`:''}</small></li>`}).join('')}</ul>`}).join('')
+ if(f.trap)return lines+'<p>Jätä tänne rapumerta yöksi. Ongella sitä ei saa.</p>'
+ return lines+`<div class="deep">${f.band_names.map((n,i)=>`<div class="${f.bands.includes(i)?'on':''}" style="background:${SEA[i]}"><span>${esc(cap(n))}</span>${f.bands.includes(i)?'<span>täällä</span>':''}</div>`).join('')}</div><p>${esc(f.spots)}</p>`
+}
+function bait(f){
+ if(!f.baits.length)return '<p>Mikä tahansa syötti käy.</p>'
+ const minnow=G.fish.find(x=>x.id==='pondskipper_minnow')
+ return `<ul>${f.baits.map((id,i)=>{const b=G.baits[id];return `<li class="bait">${b.pic?`<img src="../../fish/bait/${id}.webp" alt="">`:''}<div><b>${esc(b.name)}</b>${i||f.legend?'':' <em>paras</em>'}<small>${id==='minnow'?`Nappaa ${esc(W[minnow.waters[0]].from)} ${esc(minnow.name.toLowerCase())} ja säästä se syötiksi.`:esc(b.blurb)}${b.price?` ${b.price} kolikkoa.`:''}</small></div></li>`}).join('')}</ul><p>${f.only?'Mikään muu ei kelpaa.':'Muutkin syötit käyvät silloin tällöin.'}</p>`
+}
+const waits=f=>`<ul>${f.legend.kinds?`<li><b>Tunne sen vedet</b><small>Nappaa ${esc(W[f.waters[0]].from)} ${f.legend.kinds} lajia.</small></li>`:''}${f.legend.first.map(id=>`<li><b><a href="#${slug(id)}">${esc(byId[id].name)}</a></b><small>Nappaa ensin tämä.</small></li>`).join('')}</ul>`
+const box=(q,a)=>`<details><summary>${q}</summary><div class="ans">${a}</div></details>`
+
+function page(f){
+ $('hero').hidden=true
+ const w=home(f),group=roster(w),i=group.indexOf(f),name=w==='visitors'?VISITORS:W[w].name
+ const back=`<a class="back" href="#top">← ${esc(name)}</a>`
+ if(hidden(f)){
+  main.innerHTML=`<div class="in">${back}<section class="secret">${pic(f)}<h2>Legenda ${esc(W[w].from)}</h2><p>Pelissä sen arvoitus ratkeaa kirjeistä, pala kerrallaan. Avaa vain, jos haluat nähdä nimen, kuvan ja sen, miten kalan saa.</p><button id="open">Avaa legenda</button></section></div>`
+  $('open').onclick=()=>{opened.add(f.id);page(f)};return
+ }
+ const only=f.seasons.length<4?`Vain ${list(f.seasons.map(s=>SEASONS[s]))}.`:''
+ const lives=f.visitor?`Vierailee viikon kerrallaan: ${esc(list(f.waters.map(x=>W[x].at)))}.`:`Elää ${esc(W[w].at)}.${w==='cottage_pond'?'':` ${esc(waterNote(w))}.`}`
+ const link=(g,t)=>g?`<a href="#${hidden(g)?'legend-'+slug(w):slug(g.id)}">${t(hidden(g)?'Legenda':esc(g.name))}</a>`:'<span></span>'
+ main.innerHTML=`<div class="in">${back}<article class="page"><section><div class="art">${pic(f,'',f.name)}</div><h2>${esc(f.name)}</h2><p class="kind">${cap(rank(f))} · ${esc(f.size.replace(/\s+·\s+/,' · '))}</p><p class="note">${esc(f.note)}</p></section>
+ <section class="tips"><div class="facts" style="margin-top:0"><h3>Perustiedot</h3><p>${lives}</p>${f.trap?'<p>Pyydetään merralla, ei ongella.</p>':day(f)+`<p>${f.times.length>3?'Liikkeellä kaikkina vuorokaudenaikoina.':`Liikkeellä ${list(f.times.map(t=>PARTS[t]))}.`} ${only}</p>`}${f.full_moon?'<p>Sen ajoitukseen liittyy vielä yksi salaisuus.</p>':''}</div>
+ <h3 style="margin-top:26px">Eikö vieläkään nappaa?</h3>
+ ${box('Missä tarkalleen?',where(f))}${f.trap?'':box('Mikä sille kelpaa?',bait(f))+box(f.legend?'Milloin se tulee?':'Milloin se syö parhaiten?',`<p>${esc(f.when)}</p>${f.legend?.friday?'<p>Perjantaisin käy mikä tahansa sää ja vuodenaika.</p>':''}`)}${f.legend?box('Mitä se odottaa?',waits(f)):''}${f.fight?box('Miten se käyttäytyy?',`<p>${esc(f.temper)}</p><p>${esc(f.fight)}</p>`):''}
+ <button class="all" id="all">Näytä kaikki</button></section></article>
+ <div class="next">${link(group[i-1],n=>'← '+n)}${link(group[i+1],n=>n+' →')}</div></div>`
+ $('all').onclick=()=>{const d=[...main.querySelectorAll('details')],on=d.some(x=>!x.open);d.forEach(x=>x.open=on);$('all').textContent=on?'Piilota kaikki':'Näytä kaikki'}
+}
+function route(){
+ const h=location.hash.slice(1),f=h.startsWith('legend-')?G.fish.find(x=>x.legend&&'legend-'+slug(home(x))===h):byId[h.replaceAll('-','_')]
+ if(f){water=home(f);find.value='';page(f);scrollTo(0,0)}else index()
+}
+find.oninput=()=>{if(location.hash.length>1&&location.hash!=='#top'){history.replaceState(null,'','#top')}index()}
+fetch('guide.json').then(r=>r.json()).then(g=>{G=g;for(const f of g.fish)byId[f.id]=f;for(const w of g.waters)W[w.id]=w;addEventListener('hashchange',route);route()})
+ .catch(()=>{main.innerHTML='<p class="in" style="padding-block:40px">Opas ei latautunut. Yritä hetken päästä uudelleen.</p>'})
+}</script></body></html>

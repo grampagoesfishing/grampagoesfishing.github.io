@@ -1,12 +1,27 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Grampa's fish guide</title>
+<meta name="description" content="Every fish of Grampa Goes Fishing: where it lives, when it bites and what it takes. The answers stay hidden until you tap.">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://grampagoesfishing.github.io/fish/"><link rel="alternate" hreflang="en" href="https://grampagoesfishing.github.io/fish/"><link rel="alternate" hreflang="fi" href="https://grampagoesfishing.github.io/fi/fish/"><link rel="alternate" hreflang="x-default" href="https://grampagoesfishing.github.io/fish/">
+<script>{
+const here='en',other='../fi/fish/'
+const keep=l=>{document.cookie=`lang=${l}; path=/; max-age=31536000; samesite=lax${location.protocol==='https:'?'; secure':''}`}
+const turn=()=>location.replace(other+location.hash)
+const open=()=>{const kept=document.cookie.match(/(?:^|; )lang=(en|fi)(?:;|$)/)?.[1]
+ if(kept)keep(kept)
+ if((kept||(here==='en'&&navigator.cookieEnabled&&/^fi\b/i.test(navigator.language)?'fi':here))!==here)turn()}
+open();addEventListener('pageshow',e=>{if(e.persisted)open()})
+addEventListener('click',e=>{const pick=e.target.closest('a[data-lang]');if(!pick)return
+ keep(pick.dataset.lang);if(e.ctrlKey||e.metaKey||e.shiftKey)return
+ e.preventDefault();if(pick.dataset.lang!==here)turn()})
+}</script>
 <meta name="claude:search" content="A fish guide for the cozy fishing game Grampa Goes Fishing. Pick a water or search for a fish, see its painting and the hours it swims, then tap to open where it lives, what bait it takes and when it bites best. Legendary fish stay hidden until opened. Painted lighthouse scene over cream paper, like a game wiki or bestiary.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:Averia;src:url(AveriaSerifLibre-Regular.ttf);font-display:swap}
-@font-face{font-family:Averia;font-weight:700;src:url(AveriaSerifLibre-Bold.ttf);font-display:swap}
-@font-face{font-family:Caveat;src:url(Caveat.ttf);font-weight:400 700;font-display:swap}
+@font-face{font-family:Averia;src:url(../fish/AveriaSerifLibre-Regular.ttf);font-display:swap}
+@font-face{font-family:Averia;font-weight:700;src:url(../fish/AveriaSerifLibre-Bold.ttf);font-display:swap}
+@font-face{font-family:Caveat;src:url(../fish/Caveat.ttf);font-weight:400 700;font-display:swap}
 :root{--paper:#fdf1d8;--card:#fffaec;--tan:#eadbb9;--ink:#38223f;--soft:#6d5668;--red:#a8382b;--sea:#1f4056;--foam:#dce9e4}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--sea)}
@@ -18,13 +33,18 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 [hidden]{display:none!important}
 .in{width:min(1180px,100% - max(10vw,36px));margin:auto}
-header{position:relative;background:#f2b9a0;height:clamp(250px,40vh,430px)}header:before{content:"";position:absolute;inset:0;max-width:1820px;margin:auto;background:url(hero.webp) 50% 62%/cover}header .in{position:relative}
+header{position:relative;background:#f2b9a0;height:clamp(250px,40vh,430px)}header:before{content:"";position:absolute;inset:0;max-width:1820px;margin:auto;background:url(../fish/hero.webp) 50% 62%/cover}header .in{position:relative}
 @media(min-width:1821px){header{background:linear-gradient(#f7c7ad 0%,#facbab 10%,#fccca7 20%,#fdd0a7 30%,#fbd1a8 40%,#fad3aa 50%,#fecf9c 60%,#bebdb3 70%,#899383 80%,#74827c 90%,#4d6166 100%)}header:before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 90%,transparent)}}
 header .in{padding-top:clamp(20px,4vh,44px)}
 header a{text-decoration:none;font-size:18px}
 h1{font-size:clamp(36px,6vw,56px)}
 .bar{background:var(--sea);color:#fff;padding-block:14px}
 .bar .in{display:flex;gap:12px}.home{flex:none;display:flex;align-items:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}.home:hover{background:var(--ink)}
+.pick{flex:none;display:flex;gap:2px;padding:4px;border-radius:26px;background:#0b1c2c}
+.pick a{display:flex;align-items:center;min-height:42px;padding:0 16px;border-radius:21px;color:#fff1d6;font-size:17px;font-weight:700;text-decoration:none}
+.pick a:hover{background:#ffffff26}.pick a[aria-current]{background:#fff1d6;color:#38223f}.pick b{display:none}
+@media(max-width:560px){.pick a{padding:0 13px;font-size:16px}.pick b{display:inline}.pick span{display:none}}
+.pick{order:1}@media(max-width:620px){.bar .in{flex-wrap:wrap;justify-content:space-between}.bar .pick{order:0}.bar input{flex:1 0 100%}}
 @media(max-width:560px){.home{padding:0 16px;font-size:16px}input{padding:0 16px!important;font-size:16px!important}}
 input{flex:1;height:50px;font-size:18px;border:0;border-radius:25px;padding:0 22px;background:var(--card);color:var(--ink)}
 input::placeholder{color:var(--soft);opacity:1}
@@ -83,23 +103,25 @@ details[open] summary:after{content:"Hide";background:var(--tan);color:var(--ink
 footer{background:var(--sea);color:#dfeaec;padding-block:30px;font-size:15px}
 </style></head><body>
 <header id="hero"><div class="in"><a href="../">Grampa Goes Fishing</a><h1>Fish guide</h1></div></header>
-<div class="bar"><div class="in"><a class="home" href="../">← Main page</a><input id="find" type="search" autocomplete="off" aria-label="Find a fish" placeholder="Find a fish"></div></div>
+<div class="bar"><div class="in"><a class="home" href="../">← Main page</a><div class="pick" role="group" aria-label="Language, kieli"><a href="../fish/" data-lang="en" lang="en" hreflang="en" aria-label="English" aria-current="true"><span>English</span><b>EN</b></a><a href="../fi/fish/" data-lang="fi" lang="fi" hreflang="fi" aria-label="Suomi"><span>Suomi</span><b>FI</b></a></div><input id="find" type="search" autocomplete="off" aria-label="Find a fish" placeholder="Find a fish"></div></div>
 <main id="main"><p class="in" style="padding-block:40px">Opening the journal…</p></main>
 <footer><div class="in">The legendary fish stay hidden here until you open them. Nothing on this page is needed to enjoy the game.</div></footer>
 <script>{
 const $=id=>document.getElementById(id),main=$('main'),find=$('find')
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`)
 const slug=id=>id.replaceAll('_','-'),cap=s=>s[0].toUpperCase()+s.slice(1)
-const RANK=['common','uncommon','rare','epic','legendary'],SEASONS=['spring','summer','autumn','winter'],PARTS=['dawn','day','dusk','night']
+const RANK=['common','uncommon','rare','epic','legendary'],NAMES=RANK,rank=f=>NAMES[RANK.indexOf(f.rarity)]
+const SEASONS=['spring','summer','autumn','winter'],PARTS=['at dawn','by day','at dusk','at night']
 const HUES=['#eda88f','#f3d577','#c67a6b','#3d4d78'],SEA=['#6fa9ae','#4b8a96','#34697c','#254f66','#173a50']
+const VISITORS='Visitors'
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1)
 let G,byId={},W={},water='cottage_pond',opened=new Set()
 const home=f=>f.visitor?'visitors':f.waters[0]
-const roster=w=>G.fish.filter(f=>home(f)===w).sort((a,b)=>RANK.indexOf(a.rarity)-RANK.indexOf(b.rarity)||a.name.localeCompare(b.name))
+const roster=w=>G.fish.filter(f=>home(f)===w).sort((a,b)=>RANK.indexOf(a.rarity)-RANK.indexOf(b.rarity)||a.name.localeCompare(b.name,'en'))
 const hidden=f=>f.legend&&!opened.has(f.id)
-const pic=(f,c='',alt='')=>`<img src="fish/${f.id}.webp" class="${c}" alt="${esc(alt)}" loading="lazy">`
+const pic=(f,c='',alt='')=>`<img src="../fish/fish/${f.id}.webp" class="${c}" alt="${esc(alt)}" loading="lazy">`
 const tile=f=>hidden(f)?`<a class="tile legend" href="#${'legend-'+slug(home(f))}">${pic(f,'shade')}<b>A legend</b><span>Tap to find out</span></a>`
- :`<a class="tile" href="#${slug(f.id)}">${pic(f)}<b>${esc(f.name)}</b><span>${cap(f.rarity)}</span></a>`
+ :`<a class="tile" href="#${slug(f.id)}">${pic(f)}<b>${esc(f.name)}</b><span>${cap(rank(f))}</span></a>`
 
 function waterNote(w){
  if(w==='visitors')return 'They move on: a week in one water, then the next.'
@@ -107,18 +129,18 @@ function waterNote(w){
  return W[w].level>1?`Opens at Angler Level ${W[w].level}`:'Where it all begins'
 }
 function index(){
- const q=find.value.trim().toLowerCase(),tabs=[...G.waters,{id:'visitors',name:'Visitors'}]
- const got=q?G.fish.filter(f=>hidden(f)?'legendary'.startsWith(q)&&q.length>2:f.name.toLowerCase().includes(q)||f.rarity===q):roster(water)
+ const q=find.value.trim().toLowerCase(),tabs=[...G.waters,{id:'visitors',name:VISITORS}]
+ const got=q?G.fish.filter(f=>hidden(f)?NAMES[4].startsWith(q)&&q.length>2:f.name.toLowerCase().includes(q)||rank(f)===q):roster(water)
  $('hero').hidden=false
  const left=main.querySelector('nav')?.scrollLeft||0
- main.innerHTML=`<nav aria-label="Waters">${tabs.map(w=>`<button data-w="${w.id}" aria-pressed="${!q&&w.id===water}">${w.id==='visitors'?'<span style="width:4px"></span>':`<img src="water/${w.id}.webp" alt="">`}${esc(w.name)}</button>`).join('')}</nav>
- <div class="in"><div class="head"><h2>${q?`${got.length} found`:esc(water==='visitors'?'Visitors':W[water].name)}</h2><p>${q?(got.length?'In every water':'Try a part of its name, like pike or trout.'):waterNote(water)}</p></div><div class="grid">${got.map(tile).join('')}</div></div>`
+ main.innerHTML=`<nav aria-label="Waters">${tabs.map(w=>`<button data-w="${w.id}" aria-pressed="${!q&&w.id===water}">${w.id==='visitors'?'<span style="width:4px"></span>':`<img src="../fish/water/${w.id}.webp" alt="">`}${esc(w.name)}</button>`).join('')}</nav>
+ <div class="in"><div class="head"><h2>${q?`${got.length} found`:esc(water==='visitors'?VISITORS:W[water].name)}</h2><p>${q?(got.length?'In every water':'Try a part of its name, like pike or trout.'):waterNote(water)}</p></div><div class="grid">${got.map(tile).join('')}</div></div>`
  main.querySelector('nav').scrollLeft=left
  for(const b of main.querySelectorAll('nav button'))b.onclick=()=>{water=b.dataset.w;find.value='';index()}
 }
 function day(f){
  const [a,b,c,d]=G.hours,seg=[[a,3],[b-a,0],[c-b,1],[d-c,2],[1440-d,3]]
- return `<div class="day" role="img" aria-label="Swims at ${list(f.times.map(t=>PARTS[t]))}"><div>${seg.map(([m,t])=>`<i class="${f.times.includes(t)?'':'off'}" style="width:${m/14.4}%;background:${HUES[t]}"></i>`).join('')}</div><ul aria-hidden="true"><li>0:00<li>6:00<li>12:00<li>18:00<li>24:00</ul></div>`
+ return `<div class="day" role="img" aria-label="Swims ${list(f.times.map(t=>PARTS[t]))}"><div>${seg.map(([m,t])=>`<i class="${f.times.includes(t)?'':'off'}" style="width:${m/14.4}%;background:${HUES[t]}"></i>`).join('')}</div><ul aria-hidden="true"><li>0:00<li>6:00<li>12:00<li>18:00<li>24:00</ul></div>`
 }
 function where(f){
  const lines=f.waters.map(w=>{
@@ -130,24 +152,24 @@ function where(f){
 function bait(f){
  if(!f.baits.length)return '<p>Any bait will do.</p>'
  const minnow=G.fish.find(x=>x.id==='pondskipper_minnow')
- return `<ul>${f.baits.map((id,i)=>{const b=G.baits[id];return `<li class="bait">${b.pic?`<img src="bait/${id}.webp" alt="">`:''}<div><b>${esc(b.name)}</b>${i||f.legend?'':' <em>best</em>'}<small>${id==='minnow'?`Catch a ${esc(minnow.name)} in ${esc(W[minnow.waters[0]].name)} and keep it as bait.`:esc(b.blurb)}${b.price?` ${b.price} coins.`:''}</small></div></li>`}).join('')}</ul><p>${f.only?'Nothing else will do.':'Any other bait works now and then.'}</p>`
+ return `<ul>${f.baits.map((id,i)=>{const b=G.baits[id];return `<li class="bait">${b.pic?`<img src="../fish/bait/${id}.webp" alt="">`:''}<div><b>${esc(b.name)}</b>${i||f.legend?'':' <em>best</em>'}<small>${id==='minnow'?`Catch a ${esc(minnow.name)} in ${esc(W[minnow.waters[0]].name)} and keep it as bait.`:esc(b.blurb)}${b.price?` ${b.price} coins.`:''}</small></div></li>`}).join('')}</ul><p>${f.only?'Nothing else will do.':'Any other bait works now and then.'}</p>`
 }
-const waits=f=>`<ul>${f.legend.kinds?`<li><b>Know its water</b><small>Catch ${f.legend.kinds} kinds in ${esc(W[f.waters[0]].name)}.</small></li>`:''}${f.legend.first.map(id=>`<li><b><a href="#${slug(id)}">${esc(byId[id].name)}</a></b><small>Catch this one first.</small></li>`).join('')}</ul>`
+const waits=f=>`<ul>${f.legend.kinds?`<li><b>Know its water</b><small>Catch ${f.legend.kinds} kinds in ${esc(W[f.waters[0]].at)}.</small></li>`:''}${f.legend.first.map(id=>`<li><b><a href="#${slug(id)}">${esc(byId[id].name)}</a></b><small>Catch this one first.</small></li>`).join('')}</ul>`
 const box=(q,a)=>`<details><summary>${q}</summary><div class="ans">${a}</div></details>`
 
 function page(f){
  $('hero').hidden=true
- const w=home(f),group=roster(w),i=group.indexOf(f),name=w==='visitors'?'Visitors':W[w].name
+ const w=home(f),group=roster(w),i=group.indexOf(f),name=w==='visitors'?VISITORS:W[w].name
  const back=`<a class="back" href="#top">← ${esc(name)}</a>`
  if(hidden(f)){
-  main.innerHTML=`<div class="in">${back}<section class="secret">${pic(f)}<h2>The legend of ${esc(name)}</h2><p>The game lets you piece this one together from letters. Open it only if you want its name, its picture and how to catch it.</p><button id="open">Open the legend</button></section></div>`
+  main.innerHTML=`<div class="in">${back}<section class="secret">${pic(f)}<h2>The legend of ${esc(W[w].at)}</h2><p>The game lets you piece this one together from letters. Open it only if you want its name, its picture and how to catch it.</p><button id="open">Open the legend</button></section></div>`
   $('open').onclick=()=>{opened.add(f.id);page(f)};return
  }
  const only=f.seasons.length<4?`Only in ${list(f.seasons.map(s=>SEASONS[s]))}.`:''
- const lives=f.visitor?`Visits ${esc(list(f.waters.map(x=>W[x].name)))}, a week at a time.`:`Lives in ${esc(name)}.${w==='cottage_pond'?'':` ${esc(waterNote(w))}.`}`
+ const lives=f.visitor?`Visits ${esc(list(f.waters.map(x=>W[x].at)))}, a week at a time.`:`Lives in ${esc(W[w].at)}.${w==='cottage_pond'?'':` ${esc(waterNote(w))}.`}`
  const link=(g,t)=>g?`<a href="#${hidden(g)?'legend-'+slug(w):slug(g.id)}">${t(hidden(g)?'A legend':esc(g.name))}</a>`:'<span></span>'
- main.innerHTML=`<div class="in">${back}<article class="page"><section><div class="art">${pic(f,'',f.name)}</div><h2>${esc(f.name)}</h2><p class="kind">${cap(f.rarity)} · ${esc(f.size.replace(/\s+·\s+/,' · '))}</p><p class="note">${esc(f.note)}</p></section>
- <section class="tips"><div class="facts" style="margin-top:0"><h3>The basics</h3><p>${lives}</p>${f.trap?'<p>Caught in a trap, not on the rod.</p>':day(f)+`<p>${f.times.length>3?'Swims at any hour.':`Swims ${list(f.times.map(t=>['at dawn','by day','at dusk','at night'][t]))}.`} ${only}</p>`}${f.full_moon?'<p>Its timing has one more secret.</p>':''}</div>
+ main.innerHTML=`<div class="in">${back}<article class="page"><section><div class="art">${pic(f,'',f.name)}</div><h2>${esc(f.name)}</h2><p class="kind">${cap(rank(f))} · ${esc(f.size.replace(/\s+·\s+/,' · '))}</p><p class="note">${esc(f.note)}</p></section>
+ <section class="tips"><div class="facts" style="margin-top:0"><h3>The basics</h3><p>${lives}</p>${f.trap?'<p>Caught in a trap, not on the rod.</p>':day(f)+`<p>${f.times.length>3?'Swims at any hour.':`Swims ${list(f.times.map(t=>PARTS[t]))}.`} ${only}</p>`}${f.full_moon?'<p>Its timing has one more secret.</p>':''}</div>
  <h3 style="margin-top:26px">Still stuck?</h3>
  ${box('Where exactly?',where(f))}${f.trap?'':box('What does it take?',bait(f))+box(f.legend?'When does it come?':'When does it bite best?',`<p>${esc(f.when)}</p>${f.legend?.friday?'<p>On a Friday any weather and season will do.</p>':''}`)}${f.legend?box('What is it waiting for?',waits(f)):''}${f.fight?box('How does it behave?',`<p>${esc(f.temper)}</p><p>${esc(f.fight)}</p>`):''}
  <button class="all" id="all">Show everything</button></section></article>

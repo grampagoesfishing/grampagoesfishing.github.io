@@ -24,7 +24,9 @@ header .in{padding-top:clamp(20px,4vh,44px)}
 header a{text-decoration:none;font-size:18px}
 h1{font-size:clamp(36px,6vw,56px)}
 .bar{background:var(--sea);color:#fff;padding-block:14px}
-input{width:100%;height:50px;font-size:18px;border:0;border-radius:25px;padding:0 22px;background:var(--card);color:var(--ink)}
+.bar .in{display:flex;gap:12px}.home{flex:none;display:flex;align-items:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}.home:hover{background:var(--ink)}
+@media(max-width:560px){.home{padding:0 16px;font-size:16px}input{padding:0 16px!important;font-size:16px!important}}
+input{flex:1;height:50px;font-size:18px;border:0;border-radius:25px;padding:0 22px;background:var(--card);color:var(--ink)}
 input::placeholder{color:var(--soft);opacity:1}
 nav{display:flex;gap:8px;overflow-x:auto;padding:18px max(5vw,18px,(100vw - 1180px)/2) 6px;scrollbar-width:thin}
 nav button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;border:2px solid var(--tan);border-radius:26px;background:var(--card);padding:4px 16px 4px 6px}
@@ -68,7 +70,7 @@ details[open] summary:after{content:"Hide";background:var(--tan);color:var(--ink
 .deep{margin:14px 0;border-radius:10px;overflow:hidden;font-size:15px}
 .deep div{padding:4px 14px;color:#fff;display:flex;justify-content:space-between}
 .deep div:not(.on){background:#ece2ca!important;color:var(--soft)}
-@media(min-width:1000px){header{text-align:center}}
+@media(min-width:1000px){header{text-align:center}nav{flex-wrap:wrap;justify-content:center;gap:10px}}
 @media(max-width:760px){header:before{background-position:14% 62%}}
 .all{width:100%;min-height:52px;margin-top:14px;border:2px solid var(--ink);background:none;border-radius:26px;font-size:18px}
 .all:hover{background:var(--ink);color:#fff}
@@ -81,7 +83,7 @@ details[open] summary:after{content:"Hide";background:var(--tan);color:var(--ink
 footer{background:var(--sea);color:#dfeaec;padding-block:30px;font-size:15px}
 </style></head><body>
 <header id="hero"><div class="in"><a href="../">Grampa Goes Fishing</a><h1>Fish guide</h1></div></header>
-<div class="bar"><div class="in"><input id="find" type="search" autocomplete="off" aria-label="Find a fish" placeholder="Which fish are you after?"></div></div>
+<div class="bar"><div class="in"><a class="home" href="../">← Main page</a><input id="find" type="search" autocomplete="off" aria-label="Find a fish" placeholder="Find a fish"></div></div>
 <main id="main"><p class="in" style="padding-block:40px">Opening the journal…</p></main>
 <footer><div class="in">The legendary fish stay hidden here until you open them. Nothing on this page is needed to enjoy the game.</div></footer>
 <script>{

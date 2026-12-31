@@ -55,6 +55,9 @@ nav img{width:36px;height:36px;object-fit:contain}
 nav button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding-block:22px 16px}
 .head h2{font-size:32px}.head p{color:var(--soft)}
+.quirk{display:flex;gap:18px;align-items:flex-start;background:var(--foam);border-radius:18px;padding:18px 20px;margin-bottom:18px}
+.quirk img{flex:none;width:72px;height:72px;object-fit:contain}.quirk h3{font-size:23px;margin-bottom:6px}.quirk p{max-width:46em}
+@media(max-width:560px){.quirk{padding:14px 16px}.quirk img{display:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;padding-bottom:56px}
 .tile{display:grid;grid-template-rows:120px auto auto;text-align:center;text-decoration:none;background:var(--card);border:2px solid var(--tan);border-radius:14px;padding:14px 12px}
 .tile:hover{border-color:var(--red)}
@@ -129,13 +132,26 @@ function waterNote(w){
  if(w==='old_mill_pond')return `Avoinna vain tapahtumien aikaan, kalastajatasolta ${W[w].level} alkaen`
  return W[w].level>1?`Aukeaa kalastajatasolla ${W[w].level}`:'Täältä kaikki alkaa'
 }
+// What makes each water fish its own way, from the rules; no legend, nothing the game keeps secret.
+const QUIRKS={
+ cottage_pond:`Tämä on mutkaton lampi: siimaasi ei liikuta virta eikä vuorovesi. Tarkkaile väreitä, kuplia ja sukeltelevia lintuja ja heitä suoraan niiden kohdalle tai lumpeiden ja kaislojen viereen. Siellä nappaa useammin.`,
+ birch_river:`Joki virtaa kohti Vaaria ja vie kohoa mukanaan, ja virran näkee veden pinnasta. Heitä pitkälle ja anna kohon lipua takaisin: suvannossa, missä vesi seisoo, se pysähtyy odottamaan, ja moni joen isommista kaloista viihtyy juuri siellä. Jokivavalla koho lipuu hitaammin.`,
+ thousand_isles:`Täällä kalastetaan soutuveneestä, ja noin kahdeksan minuutin välein vene ajelehtii eteenpäin: Saunalahdelta Selkävedelle, sieltä Kaislasalmelle ja taas alusta, ja joka paikassa on omat kalansa. Jos et malta odottaa, napauta vasemman yläkulman airokylttiä, niin vene soutaa heti seuraavaan paikkaan. Siiman ollessa vedessä vene pysyy paikallaan.`,
+ frostbite_bay:`Jäällä ei heitetä. Napauta paikkaa, johon haluat mennä, kairaa avanto pyörittämällä peukaloa ja pudota pilkki pyyhkäisemällä alaspäin. Houkuttele kaloja nostelemalla pilkkiä kevyesti (raju nykäisy säikäyttää arat), ja kun kala tarttuu, nykäise terävästi ylös. Avantoja pysyy auki kolme kerrallaan, ja yön aikana ne kaikki jäätyvät umpeen.`,
+ mistmoor_bog:`Jollei myrsky puhalla sitä pois, sumu vyöryy suolle muutaman minuutin välein ja kätkee kalat. Kuuntele molskahduksia, katso Picklen korvia ja etsi veden yltä pientä valoa: siellä liikkuu jotain, ja suoraan valoa kohti heittämällä nappaa pian, usein vieläpä suon oma kala. Sakea sumu lasketaan sumusääksi, vaikka päivä olisi muuten selkeä.`,
+ saltgrave_fjord:`Vuorovesi ei täällä lepää, ja sen näkee rannasta, kun vesiraja nousee ja laskee. Kun vaahtoläikät ja levänpalat ajelehtivat sinua kohti, vesi nousee, joten heitä lähelle. Kun ne valuvat poispäin, vesi laskee, joten heitä kauas. Vuoroveden kääntyessä vesi seisoo hetken: silloin nappaa harvemmin, mutta saalis on usein tavallista isompaa.`,
+ highfell_tarn:`Tunturissa tuuli kääntyy vähän väliä ja kuljettaa heittoasi: myötätuulessa heitto kantaa pidemmälle, vastatuuli taas jarruttaa. Vavan kärjen punainen nauha näyttää suunnan ja roikkuu tyynellä velttona, joten kauas tähdätessä odota, että se liehuu ulapalle päin. Sääkin vaihtuu nopeasti, ja heti sen jälkeen kalat syövät innokkaammin.`,
+ aurora_lake:`Täällä on aina yö, ja monella kalalla on oma hehkunsa. Napauta päiväkirjapainikkeen alla olevaa lyhtyä, niin sen lasi vaihtuu: hehkuva kala tulee paljon herkemmin, kun lyhty on sen värinen, ja värin näet tästä oppaasta ja päiväkirjasta. Mitä kirkkaammin revontulet loimuavat, sitä paremmin kalat syövät.`,
+ old_mill_pond:`Myllylampi muuttuu vuodenaikojen mukana, ja joka vuodenaikana siellä on omat kalansa: kesän kaloja ei enää syksyllä tapaa. Talvella lampi jäätyy, ja sitä pilkitään avannosta kuten Pakkaslahdella. Täältä saaduista saaliista saa myös poletteja rannan ongintakojulle.`,
+}
+const quirk=w=>QUIRKS[w]?`<section class="quirk"><img src="../../fish/water/${w}.webp" alt=""><div><h3>Näin täällä kalastetaan</h3><p>${QUIRKS[w]}</p></div></section>`:''
 function index(){
  const q=find.value.trim().toLowerCase(),tabs=[...G.waters,{id:'visitors',name:VISITORS}]
  const got=q?G.fish.filter(f=>hidden(f)?NAMES[4].startsWith(q)&&q.length>2:f.name.toLowerCase().includes(q)||rank(f)===q):roster(water)
  $('hero').hidden=false
  const left=main.querySelector('nav')?.scrollLeft||0
  main.innerHTML=`<nav aria-label="Kalapaikat">${tabs.map(w=>`<button data-w="${w.id}" aria-pressed="${!q&&w.id===water}">${w.id==='visitors'?'<span style="width:4px"></span>':`<img src="../../fish/water/${w.id}.webp" alt="">`}${esc(w.name)}</button>`).join('')}</nav>
- <div class="in"><div class="head"><h2>${q?`Löytyi ${got.length}`:esc(water==='visitors'?VISITORS:W[water].name)}</h2><p>${q?(got.length?'Kaikista kalapaikoista':'Kokeile nimen osaa, vaikkapa hauki tai taimen.'):waterNote(water)}</p></div><div class="grid">${got.map(tile).join('')}</div></div>`
+ <div class="in"><div class="head"><h2>${q?`Löytyi ${got.length}`:esc(water==='visitors'?VISITORS:W[water].name)}</h2><p>${q?(got.length?'Kaikista kalapaikoista':'Kokeile nimen osaa, vaikkapa hauki tai taimen.'):waterNote(water)}</p></div>${q?'':quirk(water)}<div class="grid">${got.map(tile).join('')}</div></div>`
  main.querySelector('nav').scrollLeft=left
  for(const b of main.querySelectorAll('nav button'))b.onclick=()=>{water=b.dataset.w;find.value='';index()}
 }

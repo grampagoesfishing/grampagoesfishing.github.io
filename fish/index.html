@@ -55,6 +55,9 @@ nav img{width:36px;height:36px;object-fit:contain}
 nav button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding-block:22px 16px}
 .head h2{font-size:32px}.head p{color:var(--soft)}
+.quirk{display:flex;gap:18px;align-items:flex-start;background:var(--foam);border-radius:18px;padding:18px 20px;margin-bottom:18px}
+.quirk img{flex:none;width:72px;height:72px;object-fit:contain}.quirk h3{font-size:23px;margin-bottom:6px}.quirk p{max-width:46em}
+@media(max-width:560px){.quirk{padding:14px 16px}.quirk img{display:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;padding-bottom:56px}
 .tile{display:grid;grid-template-rows:120px auto auto;text-align:center;text-decoration:none;background:var(--card);border:2px solid var(--tan);border-radius:14px;padding:14px 12px}
 .tile:hover{border-color:var(--red)}
@@ -129,13 +132,26 @@ function waterNote(w){
  if(w==='old_mill_pond')return `Open only during the events, from Angler Level ${W[w].level}`
  return W[w].level>1?`Opens at Angler Level ${W[w].level}`:'Where it all begins'
 }
+// What makes each water fish its own way, from the rules; no legend, nothing the game keeps secret.
+const QUIRKS={
+ cottage_pond:`This is the plain water: no current and no tide to move your line. Watch for ripples, bubbles and diving birds, and cast right onto them, or beside the lily pads and reeds. Fish bite there more often.`,
+ birch_river:`The river runs toward Grampa and carries your float with it; you can see the current on the water. Cast far and let the float ride back: in a pool, where the water lies still, it stops and waits, and many of the river's bigger fish like it there. A River Rod makes the float drift more slowly.`,
+ thousand_isles:`You fish from the rowing boat, and every eight minutes or so it drifts on: the sauna bay, the open deep, the reedy channel and round again, each with its own fish. In a hurry? Tap the sign with the oar, top left, and the boat rows on at once. It never moves while your line is out.`,
+ frostbite_bay:`There is no casting on the ice. Tap where you want to go, circle your thumb to drill a hole, and swipe down to drop the jig. Lift it gently to draw fish in (a sharp jerk scares the shy ones), and when one takes hold, pull up sharply. Three holes stay open at a time, and they all freeze over in the night.`,
+ mistmoor_bog:`Unless a storm blows it off, fog rolls in every few minutes and hides the fish. Listen for a plop, watch Pickle's ears and look for a little light over the water: something is stirring there, and a cast right onto it brings a quick bite, often from the bog's own fish. Thick fog also counts as foggy weather, even on a clear day.`,
+ saltgrave_fjord:`The tide never rests here, and you can see the waterline climb and drop on the shore. When the bits of foam and weed drift toward you the water is rising, so cast short; when they drift away it is falling, so cast long. In the still minutes at the turn fewer fish bite, but they tend to run bigger.`,
+ highfell_tarn:`The wind turns every little while and carries your cast: blowing out over the water it takes you farther, blowing in it holds you back. The red ribbon on your rod tip shows which way, and hangs limp in a calm, so for a far spot wait until it streams outward. The weather changes quickly too, and just after it does the fish bite more eagerly.`,
+ aurora_lake:`It is always night here, and many fish carry a light of their own. Tap the lantern under the journal button to turn its glass: a glowing fish comes far more readily to its own colour, and this guide and your journal tell you which that is. The brighter the northern lights, the more the fish bite.`,
+ old_mill_pond:`The mill pond changes with the seasons, and each season has its own fish, so the ones of summer are gone by autumn. In winter the pond freezes, and you fish it through the ice, as at Frostbite Bay. Your catches here also earn tokens for the stall on the bank.`,
+}
+const quirk=w=>QUIRKS[w]?`<section class="quirk"><img src="../fish/water/${w}.webp" alt=""><div><h3>How this water fishes</h3><p>${QUIRKS[w]}</p></div></section>`:''
 function index(){
  const q=find.value.trim().toLowerCase(),tabs=[...G.waters,{id:'visitors',name:VISITORS}]
  const got=q?G.fish.filter(f=>hidden(f)?NAMES[4].startsWith(q)&&q.length>2:f.name.toLowerCase().includes(q)||rank(f)===q):roster(water)
  $('hero').hidden=false
  const left=main.querySelector('nav')?.scrollLeft||0
  main.innerHTML=`<nav aria-label="Waters">${tabs.map(w=>`<button data-w="${w.id}" aria-pressed="${!q&&w.id===water}">${w.id==='visitors'?'<span style="width:4px"></span>':`<img src="../fish/water/${w.id}.webp" alt="">`}${esc(w.name)}</button>`).join('')}</nav>
- <div class="in"><div class="head"><h2>${q?`${got.length} found`:esc(water==='visitors'?VISITORS:W[water].name)}</h2><p>${q?(got.length?'In every water':'Try a part of its name, like pike or trout.'):waterNote(water)}</p></div><div class="grid">${got.map(tile).join('')}</div></div>`
+ <div class="in"><div class="head"><h2>${q?`${got.length} found`:esc(water==='visitors'?VISITORS:W[water].name)}</h2><p>${q?(got.length?'In every water':'Try a part of its name, like pike or trout.'):waterNote(water)}</p></div>${q?'':quirk(water)}<div class="grid">${got.map(tile).join('')}</div></div>`
  main.querySelector('nav').scrollLeft=left
  for(const b of main.querySelectorAll('nav button'))b.onclick=()=>{water=b.dataset.w;find.value='';index()}
 }
